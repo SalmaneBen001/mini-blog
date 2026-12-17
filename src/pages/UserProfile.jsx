@@ -41,7 +41,9 @@ export default function UserProfile() {
           ))}
         </div>
       ) : (
-        <p className="empty-state">Cet auteur n’a pas encore publié d’article.</p>
+        <p className="empty-state">
+          Cet auteur n’a pas encore publié d’article.
+        </p>
       )}
     </article>
   );

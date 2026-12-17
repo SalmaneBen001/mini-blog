@@ -20,8 +20,12 @@ export default function Home() {
             </Link>
           </div>
           <div className="hero-stats" aria-label="Le blog en quelques chiffres">
-            <span><strong>100</strong> articles à découvrir</span>
-            <span><strong>10</strong> auteurs à rencontrer</span>
+            <span>
+              <strong>100</strong> articles à découvrir
+            </span>
+            <span>
+              <strong>10</strong> auteurs à rencontrer
+            </span>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -43,10 +47,12 @@ export default function Home() {
             <span className="feature-number">01</span>
             <h3>Explorez les articles</h3>
             <p>
-              Parcourez les publications et trouvez rapidement un sujet qui
-              vous inspire.
+              Parcourez les publications et trouvez rapidement un sujet qui vous
+              inspire.
             </p>
-            <Link to="/articles">Voir les articles <span aria-hidden="true">→</span></Link>
+            <Link to="/articles">
+              Voir les articles <span aria-hidden="true">→</span>
+            </Link>
           </article>
           <article className="feature-card">
             <span className="feature-number">02</span>
@@ -55,15 +61,17 @@ export default function Home() {
               Faites connaissance avec les auteurs et retrouvez leurs
               publications.
             </p>
-            <Link to="/auteurs">Voir les auteurs <span aria-hidden="true">→</span></Link>
+            <Link to="/auteurs">
+              Voir les auteurs <span aria-hidden="true">→</span>
+            </Link>
           </article>
           <article className="feature-card">
             <span className="feature-number">03</span>
             <h3>Gardez vos favoris</h3>
-            <p>
-              Enregistrez les articles que vous souhaitez relire plus tard.
-            </p>
-            <Link to="/favoris">Ouvrir mes favoris <span aria-hidden="true">→</span></Link>
+            <p>Enregistrez les articles que vous souhaitez relire plus tard.</p>
+            <Link to="/favoris">
+              Ouvrir mes favoris <span aria-hidden="true">→</span>
+            </Link>
           </article>
         </div>
       </section>
