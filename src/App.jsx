@@ -3,6 +3,8 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import PostsList from "./pages/PostsList";
 import PostDetail from "./pages/PostDetail";
+import NewPost from "./pages/NewPost";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
         <Routes>
           <Route path="/articles" element={<PostsList />} />
           <Route path="/articles/:id" element={<PostDetail />} />
+          <Route path="/nouveau" element={<NewPost />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </BrowserRouter>
