@@ -8,7 +8,11 @@ export default function UserProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { data: user, loading, error } = useFetch(`${API_URL}/users/${id}`);
-  const { data: posts } = useFetch(`${API_URL}/users/${id}/posts`);
+  const {
+    data: posts,
+    loading: postsLoading,
+    error: postsError,
+  } = useFetch(`${API_URL}/users/${id}/posts`);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage error={error} />;
@@ -20,15 +24,25 @@ export default function UserProfile() {
       <p>
         {user.address.city} - {user.email}
       </p>
-      <h2>Articles ({posts?.length ?? 0})</h2>
-      {posts?.map((p) => (
-        <div key={p.id}>
-          <Link to={`/articles/${p.id}`}>
-            <strong>{p.title}</strong>
-          </Link>
-          <p>{p.body}</p>
+      <h2>Articles de cet auteur</h2>
+      {postsLoading ? (
+        <Loader />
+      ) : postsError ? (
+        <ErrorMessage error={postsError} />
+      ) : (posts ?? []).length > 0 ? (
+        <div className="posts-grid">
+          {posts.map((post) => (
+            <article className="post-card" key={post.id}>
+              <Link to={`/articles/${post.id}`}>
+                <h3>{post.title}</h3>
+              </Link>
+              <p>{post.body}</p>
+            </article>
+          ))}
         </div>
-      ))}
+      ) : (
+        <p className="empty-state">Cet auteur n’a pas encore publié d’article.</p>
+      )}
     </article>
   );
 }

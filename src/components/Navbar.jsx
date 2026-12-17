@@ -1,12 +1,12 @@
 import { NavLink } from "react-router";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 
 export default function Navbar() {
   const style = ({ isActive }) => (isActive ? "lien actif" : "lien");
   const { favorites } = useFavorites();
 
   return (
-    <nav>
+    <nav className="site-nav">
       <NavLink to="/" end className={style}>
         Accueil
       </NavLink>

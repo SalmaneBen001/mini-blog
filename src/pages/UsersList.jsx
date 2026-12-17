@@ -12,16 +12,20 @@ export default function UsersList() {
 
   return (
     <div>
-      {users.length > 0 ? (
-        <ul>
-          {users.map((user) => (
+      {(users ?? []).length > 0 ? (
+        <ul className="users-grid">
+          {(users ?? []).map((user) => (
             <li key={user.id}>
-              <Link to={`/auteurs/${user.id}`}>
-                <h3>{user.name}</h3>
+              <Link className="user-card" to={`/auteurs/${user.id}`}>
+                <span className="user-avatar" aria-hidden="true">
+                  {user.name.charAt(0)}
+                </span>
+                <span>
+                  <strong>{user.name}</strong>
+                  <span>{user.address.city}</span>
+                  <span>{user.email}</span>
+                </span>
               </Link>
-              <p>
-                {user.address.city} - {user.email}
-              </p>
             </li>
           ))}
         </ul>

@@ -1,16 +1,63 @@
-# React + Vite
+# MiniBlog Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MiniBlog Explorer is a small React blog reader built as a learning project. Browse posts and authors, search articles, read comments, save favorites, and try a simulated post submission using the JSONPlaceholder API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React Router navigation with active navigation links and a 404 page
+- Post and author pages powered by JSONPlaceholder
+- Search state reflected in the URL and memoized filtering
+- Post details with comments, author links, and favorites
+- Favorites shared through React Context and persisted in `localStorage`
+- Post submission via Axios (JSONPlaceholder simulates creation; it does not persist the new post)
+- Axios-based `useFetch` hook with loading, HTTP error, and cancellation handling
+- Nested author routes
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Accueil
 
-## Expanding the ESLint configuration
+![Page d’accueil de MiniBlog Explorer](./docs/screenshots/home.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Requirements
+
+- Node.js 20.19+ or 22.12+
+- npm
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+## Available scripts
+
+```bash
+npm run build
+npm run lint
+npm run preview
+```
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/articles` | Searchable article list (`?q=...` for search) |
+| `/articles/:id` | Article details and comments |
+| `/auteurs` | Author list |
+| `/auteurs/:id` | Author profile and articles |
+| `/nouveau` | Simulated new article form |
+| `/favoris` | Saved favorite articles |
+| `*` | Not found |
+
+## API
+
+Data comes from [JSONPlaceholder](https://jsonplaceholder.typicode.com). Its `POST /posts` endpoint returns a simulated created post but does not store it.
+
+## Source repository
+
+The project is maintained on GitHub. Build the production site with `npm run build`; Vite writes the output to `dist`.
