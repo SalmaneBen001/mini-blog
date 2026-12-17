@@ -7,6 +7,7 @@ import NewPost from "./pages/NewPost";
 import NotFound from "./pages/NotFound";
 import UsersList from "./pages/UsersList";
 import UserProfile from "./pages/UserProfile";
+import Favorites from "./pages/Favorites";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/nouveau" element={<NewPost />} />
           <Route path="/auteurs" element={<UsersList />} />
           <Route path="/auteurs/:id" element={<UserProfile />} />
+          <Route path="/favoris" element={<Favorites />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

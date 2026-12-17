@@ -1,7 +1,9 @@
 import { NavLink } from "react-router";
+import { useFavorites } from "../context/FavoritesContext";
 
 export default function Navbar() {
   const style = ({ isActive }) => (isActive ? "lien actif" : "lien");
+  const { favorites } = useFavorites();
 
   return (
     <nav>
@@ -18,7 +20,7 @@ export default function Navbar() {
         Nouvel article
       </NavLink>
       <NavLink to="/favoris" className={style}>
-        Favoris
+        Favoris ({favorites.length})
       </NavLink>
     </nav>
   );
