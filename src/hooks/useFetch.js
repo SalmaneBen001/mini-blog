@@ -1,28 +1,38 @@
 import { useEffect, useState } from "react";
-import { API_URL } from "../api";
+import axios from "axios";
 
 export default function useFetch({ url }) {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function getData() {
+    const controller = new AbortController();
+
+    async function fetchData() {
       setLoading(true);
       setError(null);
+
       try {
-        const response = await fetch(API_URL + url);
-        if (!response.ok) throw new Error("Unable to fetch data");
-        setData(await response.json());
-      } catch (error) {
-        setError("HTTP: " + error.message);
+        const response = await axios.get(url, {
+          signal: controller.signal,
+        });
+        setData(response.data);
+      } catch (err) {
+        if (!axios.isCancel(err)) {
+          setError(err.message);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
-    getData();
-  }, [url]);
+    fetchData();
 
+    return () => controller.abort();
+  }, [url]);
+  
   return { data, loading, error };
 }
