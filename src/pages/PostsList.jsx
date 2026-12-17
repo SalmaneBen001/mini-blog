@@ -15,7 +15,7 @@ export default function PostsList() {
     return (posts ?? []).filter((p) =>
       p.title.toLowerCase().includes(search.toLowerCase()),
     );
-  });
+  }, [posts, search]);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage error={error} />;

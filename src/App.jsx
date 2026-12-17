@@ -5,6 +5,8 @@ import PostsList from "./pages/PostsList";
 import PostDetail from "./pages/PostDetail";
 import NewPost from "./pages/NewPost";
 import NotFound from "./pages/NotFound";
+import UsersList from "./pages/UsersList";
+import UserProfile from "./pages/UserProfile";
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
           <Route path="/articles" element={<PostsList />} />
           <Route path="/articles/:id" element={<PostDetail />} />
           <Route path="/nouveau" element={<NewPost />} />
+          <Route path="/auteurs" element={<UsersList />} />
+          <Route path="/auteurs/:id" element={<UserProfile />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
